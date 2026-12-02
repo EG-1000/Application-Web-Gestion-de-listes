@@ -1,6 +1,16 @@
 <?php
-$niveau = '../';
-include('inc/config.php');
+
+include('inc/config.inc.php');
+
+$id_couleur = 0;
+if (isset($_GET['id_couleur'])) {
+    $id_couleur = (int)$_GET['id_couleur'];
+}
+$id_liste = null;
+if (isset($_GET['id_liste'])) {
+    $id_liste = (int)$_GET['id_liste'];
+}
+
 ?>
 <!doctype html>
 <html lang="fr-CA">
@@ -9,12 +19,72 @@ include('inc/config.php');
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Accueil — Espace membre</title>
-    <link rel="stylesheet" href="connexion/style.css" />
+    <!-- <link rel="stylesheet" href="connexion/style.css" /> -->
+    <script defer src="app.js"></script>
 </head>
 
 <body>
-    <main class="contenu">
+    <?php
 
+    $strRequete = "SELECT t_liste.id_liste, t_liste.nom_liste, t_liste.id_couleur, t_couleur.hexadecimale, t_couleur.nom_couleur_fr, t_utilisateur.id_utilisateur FROM t_liste inner join t_couleur on t_liste.id_couleur = t_couleur.id_couleur inner join t_utilisateur on t_liste.id_utilisateur = t_utilisateur.id_utilisateur order by t_liste.id_liste";
+
+    $strRequeteCount = "SELECT id_liste, COUNT(*) as nb_items FROM t_item GROUP BY id_liste";
+    $resultatCount = $pdoConnexion->query($strRequeteCount);
+    $ligneCount = $resultatCount->fetchAll(PDO::FETCH_ASSOC);
+    $countItems = [];
+    foreach ($ligneCount as $item) {
+        $countItems[$item['id_liste']] = $item['nb_items'];
+    }
+
+    $resultat = $pdoConnexion->query($strRequete);
+    $ligne = $resultat->fetchAll(PDO::FETCH_ASSOC);
+
+
+    ?>
+    <main class="contenu">
+        <form action="liste/modification/ajouter.php" method="get">
+            <input type="submit" name="btn_ajouter" value="Nouveau">
+        </form>
+        <h1>Tous les Liste</h1>
+        <ul>
+            <?php foreach ($ligne as $membre) { ?>
+                <?php echo htmlspecialchars($membre['nom_liste']) . '<div>';
+                echo '<span style="background-color:#' .  $membre['hexadecimale'] . '; border-radius: 50%; border: 1px solid #000; width: 20px; height: 20px; display: inline-block;"></span>';
+
+                echo '<p> ' . 'Nombre d\'items: ' . ($countItems[$membre['id_liste']] ?? 0) . '</p>';
+                echo '</div>';
+                echo "<a href='modification/modifier.php?id_participant={$id_liste}'>. Modifier </a>";
+                echo '<form action="index.php" method="get">' . '<button type="button" class="btn btn-danger btn-open-modal" name="btn_danger"      data-item-name="' . $membre['nom_liste'] . '" data-id="' . $membre['id_liste'] . '" value="danger">' . "Supprimer" . '</button>' . ' </form>';
+
+                ?>
+            <?php } ?>
+
+        </ul>
+        <dialog id="confirmDialog" class="modal-confirm" aria-labelledby="dialogTitle" aria-describedby="dialogDesc">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span aria-hidden="true" style="font-size: 1.5rem;">⚠️</span>
+                    <h2 id="dialogTitle">Confirmer la suppression</h2>
+                </div>
+
+                <p id="dialogDesc" class="modal-body">
+                    Êtes-vous sûr de vouloir supprimer cette liste ? Cette action est irréversible.
+                </p>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancelBtn" class="btn">Annuler</button>
+                    <button type="button" class="btn btn-danger" data-id="<?php echo $membre['id_liste']; ?>" data-item-name="<?php echo $membre['nom_liste'] ?>" id="comfirmBtn"> supprimer définitivement</button>
+                    <?php
+                    if (isset($_GET['btn_confirm']) && isset($_GET['id_liste'])) {
+                        $arrIds = $_GET['id_liste'];
+                        $strRequeteSupprimer = "DELETE FROM t_liste WHERE id_liste IN ($arrIds)";
+                        $pdoConnexion->exec($strRequeteSupprimer);
+                    }
+                    ?>
+
+                </div>
+            </div>
+        </dialog>
     </main>
 </body>
 
