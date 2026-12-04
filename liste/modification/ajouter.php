@@ -8,6 +8,8 @@ if (isset($_GET['id_liste'])) {
 if (isset($_GET['id_couleur'])) {
     $id_couleur = (int)$_GET['id_couleur'];
 }
+$strfichiertexte = file_get_contents($niveau . $niveau . 'objJSONMessageserreur.json');
+$jsonMessageErreur = json_decode($strfichiertexte);
 switch (isset($_GET['btn_ajouter'])) {
     case true:
         $strcodeOperation = "ajouter";
@@ -23,10 +25,13 @@ switch (isset($_GET['btn_ajouter'])) {
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../style.css" />
     <title>Modification — Espace membre</title>
+
 </head>
 
 <body>
+
     <?php
     $strRequete = "SELECT t_liste.id_liste, t_liste.nom_liste, t_liste.id_couleur, t_couleur.hexadecimale, t_couleur.nom_couleur_fr, t_utilisateur.id_utilisateur FROM t_liste inner join t_couleur on t_liste.id_couleur = t_couleur.id_couleur inner join t_utilisateur on t_liste.id_utilisateur = t_utilisateur.id_utilisateur order by t_liste.id_liste";
     $strRequeteCouleur = "SELECT * FROM t_couleur LIMIT 20";
@@ -35,6 +40,11 @@ switch (isset($_GET['btn_ajouter'])) {
     $resultat = $pdoConnexion->query($strRequete);
     $ligne = $resultat->fetchAll(PDO::FETCH_ASSOC);
     ?>
+    <header>
+        <?php
+        echo '<form action="../../index.php" method="get">' . '<input type="submit" value="annuler" class="bouton_de_retour">' . " annuler</input>" . '</form>';
+        ?>
+    </header>
     <main class="contenu">
         <form <?php echo 'action="index.php?id_liste=' . $id_liste . '"'; ?> method="get">
             <input type="hidden" name="id_liste" value="<?php echo $id_liste; ?>">

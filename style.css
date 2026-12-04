@@ -1,0 +1,27 @@
+.liste-item_haut {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+
+    gap: 10px;
+    flex-direction: row;
+}
+
+.lien_modifier {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    font-size: 0;
+}
+
+.icon-pencil {
+    width: 10%;
+
+}
+
+.lien_modifier:hover .icon-pencil {
+    filter: brightness(0.8);
+    width: 20px;
+    height: 20px;
+}
