@@ -19,7 +19,7 @@ if (isset($_GET['id_liste'])) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Accueil — Espace membre</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="styles.css" />
     <script defer src="app.js"></script>
 </head>
 
@@ -53,8 +53,8 @@ if (isset($_GET['id_liste'])) {
                 echo '</div>';
                 echo '<p> ' . 'Nombre d\'items: ' . ($countItems[$membre['id_liste']] ?? 0) . '</p>';
 
-                echo "<a href='liste/liste.php?id_liste={$membre['id_liste']}'>consulter</a>";
-                echo "<a class='lien_modifier' href='modification/modifier.php?id_liste={$membre['id_liste']}'>. Modifier <img class='icon-pencil' src='images/pencil.png' alt='Modifier'></a>";
+                echo "<a class='consulter' href='liste/liste.php?id_liste={$membre['id_liste']}'> consulter </a>";
+                echo "<a class='lien_modifier' href='liste/modification/modifier.php?id_liste={$membre['id_liste']}'> Modifier <img class='icon-pencil' src='images/pencil.png' alt='Modifier'></a>";
                 echo '<form action="index.php" method="get">' . '<button type="button" class="btn btn-danger btn-open-modal" name="btn_danger"      data-item-name="' . $membre['nom_liste'] . '" data-id="' . $membre['id_liste'] . '" value="danger">' . "Supprimer" . '</button>' . ' </form>';
 
                 ?>

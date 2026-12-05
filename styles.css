@@ -1,0 +1,57 @@
+.liste-item_haut {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+
+    gap: 10px;
+    flex-direction: row;
+}
+
+.consulter {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+}
+
+.icon-consulter {
+    width: 20px;
+    height: 20px;
+}
+
+.consulter:hover {
+
+    color: #000;
+}
+
+.consulter:hover .icon-consulter {
+    filter: brightness(0.8);
+    width: 20px;
+    height: 20px;
+}
+
+.lien_modifier {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+
+
+}
+
+.icon-pencil {
+    width: 20px;
+    height: 20px;
+}
+
+.lien_modifier:hover {
+
+    color: #000;
+}
+
+.lien_modifier:hover .icon-pencil {
+    filter: brightness(0.8);
+    width: 20px;
+    height: 20px;
+
+}
