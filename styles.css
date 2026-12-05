@@ -12,6 +12,7 @@
     align-items: center;
     gap: 5px;
     text-decoration: none;
+    color: #333;
 }
 
 .icon-consulter {
@@ -20,14 +21,11 @@
 }
 
 .consulter:hover {
-
     color: #000;
 }
 
 .consulter:hover .icon-consulter {
     filter: brightness(0.8);
-    width: 20px;
-    height: 20px;
 }
 
 .lien_modifier {
@@ -35,8 +33,7 @@
     align-items: center;
     gap: 5px;
     text-decoration: none;
-
-
+    color: #333;
 }
 
 .icon-pencil {
@@ -45,13 +42,9 @@
 }
 
 .lien_modifier:hover {
-
     color: #000;
 }
 
 .lien_modifier:hover .icon-pencil {
     filter: brightness(0.8);
-    width: 20px;
-    height: 20px;
-
 }
