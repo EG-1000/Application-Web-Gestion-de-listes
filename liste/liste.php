@@ -27,6 +27,8 @@ $ligne = $resultat->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liste</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script defer src="../app.js"></script>
 </head>
 <?php
 $strrequete_items = "SELECT * FROM t_item where id_liste = " . $ligne[0]['id_liste'];

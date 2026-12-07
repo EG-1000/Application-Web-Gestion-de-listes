@@ -1,3 +1,21 @@
+@charset "UTF-8";
+
+.titre-principal {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.liste-item {
+    border: 1px solid #ccc;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+    border-radius: 5px;
+
+}
+
 .liste-item_haut {
     display: flex;
     align-items: center;
@@ -7,12 +25,38 @@
     flex-direction: row;
 }
 
-.consulter {
+.liste-item_millieu {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+
+    gap: 10px;
+    flex-direction: row;
+}
+
+.liste-item_bas {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+
+    gap: 10px;
+    flex-direction: row;
+}
+
+
+.link__consulter {
+    text-decoration: none;
+    color: #333;
+    margin-right: 10px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    text-decoration: none;
-    color: #333;
+}
+
+
+.link__consulter:hover {
+    color: #000;
+    text-decoration: underline;
 }
 
 .icon-consulter {
@@ -20,13 +64,11 @@
     height: 20px;
 }
 
-.consulter:hover {
-    color: #000;
-}
-
-.consulter:hover .icon-consulter {
+.link__consulter:hover .icon-consulter {
     filter: brightness(0.8);
 }
+
+
 
 .lien_modifier {
     display: inline-flex;
@@ -34,6 +76,7 @@
     gap: 5px;
     text-decoration: none;
     color: #333;
+    margin-left: 10px;
 }
 
 .icon-pencil {
@@ -47,4 +90,29 @@
 
 .lien_modifier:hover .icon-pencil {
     filter: brightness(0.8);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 0;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.icon-supprimer {
+    width: 20px;
+    height: 20px;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
 }

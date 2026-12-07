@@ -42,25 +42,33 @@ if (isset($_GET['id_liste'])) {
 
     ?>
     <main class="contenu">
-        <form action="liste/modification/ajouter.php" method="get">
-            <input type="submit" name="btn_ajouter" value="Nouveau">
-        </form>
-        <h1>Tous les Liste</h1>
-        <ul>
-            <?php foreach ($ligne as $membre) { ?>
-                <?php echo '<div class="liste-item_haut">' . htmlspecialchars($membre['nom_liste']) . ' ';
+        <div class=section-titre>
+            <h1 class="titre-principal">Tous les Listes </h1>
+
+            <form action="liste/modification/ajouter.php" method="get">
+                <input type="submit" name="btn_ajouter" value="Nouveau">
+            </form>
+        </div>
+        <section class="liste-items" aria-label="Liste des items">
+            <?php foreach ($ligne as $membre) {
+                echo '<div class="liste-item">';
+                echo '<div class="liste-item_haut">' . htmlspecialchars($membre['nom_liste']) . ' ';
                 echo '<span style="background-color:#' .  $membre['hexadecimale'] . '; border-radius: 50%; border: 1px solid #000; width: 20px; height: 20px; display: inline-block;"></span>';
                 echo '</div>';
-
+                echo '<div class="liste-item_millieu">';
                 echo '<p> ' . 'Nombre d\'items: ' . ($countItems[$membre['id_liste']] ?? 0) . '</p>';
+                echo '<form action="index.php" method="get">' . '<button type="button" class="btn btn-danger btn-open-modal" name="btn_danger"      data-item-name="' . $membre['nom_liste'] . '" data-id="' . $membre['id_liste'] . '" value="danger">' . "Supprimer" . ' <img class="icon-supprimer" src="images/supprimer.svg" alt="Supprimer"/>' . '</button>' . ' </form>';
+                echo '</div>';
+                echo '<div class="liste-item_bas">';
+                echo "<a class='link__consulter' href='liste/liste.php?id_liste={$membre['id_liste']}'> consulter <img class='icon-consulter' src='images/consulter.png' alt='Consulter'/></a>";
+                echo "<a class='lien_modifier' href='liste/modification/modifier.php?id_liste={$membre['id_liste']}'> Modifier <img class='icon-pencil' src='images/pencil.png' alt='Modifier'/></a>";
+                echo '</div>';
 
-                echo "<a class='lien_modifier' href='liste/modification/modifier.php?id_liste={$membre['id_liste']}'> Modifier </a>";
-                echo '<form action="index.php" method="get">' . '<button type="button" class="btn btn-danger btn-open-modal" name="btn_danger"      data-item-name="' . $membre['nom_liste'] . '" data-id="' . $membre['id_liste'] . '" value="danger">' . "Supprimer" . '</button>' . ' </form>';
-                echo "<a class='consulter' href='liste/liste.php?id_liste={$membre['id_liste']}'> consulter <img class='icon-consulter' src='images/consulter.png' alt='Consulter'/></a>";
-                ?>
+                echo '</div>';
+            ?>
             <?php } ?>
 
-        </ul>
+        </section>
         <dialog id="confirmDialog" class="modal-confirm" aria-labelledby="dialogTitle" aria-describedby="dialogDesc">
             <div class="modal-content">
                 <div class="modal-header">
