@@ -6,7 +6,6 @@ const dialog = document.getElementById('confirmDialog');
 const dialogDesc = document.getElementById('dialogDesc');
 const cancelBtn = document.getElementById('cancelBtn');
 const confirmBtn = document.getElementById('confirmBtn');
-const statusMessage = document.getElementById('statusMessage');
 const openButtons = document.querySelectorAll('.btn-open-modal');
 
 let triggerButton = null;
@@ -24,10 +23,11 @@ dialog.addEventListener('close', restituerFocus);
 
 // 1. Ouvrir la modale
 function ouvrirModale() {
-    triggerButton = this; // "this" contient la référence du bouton Supprimer cliqué
-    console.log(triggerButton)
-    targetElementId = this.dataset.itemId;
+    triggerButton = this;
     const itemName = this.dataset.itemName;
+    const id_liste = this.dataset.id;
+
+    confirmBtn.dataset.id = id_liste;
 
     dialogDesc.innerHTML = 'Êtes-vous sûr de vouloir supprimer <strong>« ' + itemName + ' »</strong> ? Cette action est irréversible.';
     dialog.showModal();
@@ -55,17 +55,11 @@ function restituerFocus() {
 
 // 5. Confirmer la suppression
 function confirmerSuppression() {
-    const itemToRemove = document.getElementById(targetElementId);
-    const itemName = triggerButton.dataset.itemName;
+    const id_liste = confirmBtn.dataset.id;
+    console.log('Delete clicked with id:', id_liste);
 
-    if (itemToRemove) {
-        itemToRemove.remove();
-    }
-
-    dialog.close();
-
-    statusMessage.textContent = 'L\'élément « ' + itemName + ' » a été supprimé.';
-    statusMessage.style.display = 'block';
+    // Send delete request to server
+    window.location.href = 'index.php?btn_confirm=1&id_liste=' + id_liste;
 }
 
 confirmBtn.addEventListener('click', confirmerSuppression);

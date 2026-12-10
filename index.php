@@ -23,8 +23,13 @@ if (isset($_GET['id_liste'])) {
     <script defer src="app.js"></script>
 </head>
 
+
 <body>
+    <header>
+        <h1>GESCO </h1>
+    </header>
     <?php
+
 
     $strRequete = "SELECT t_liste.id_liste, t_liste.nom_liste, t_liste.id_couleur, t_couleur.hexadecimale, t_couleur.nom_couleur_fr, t_utilisateur.id_utilisateur FROM t_liste inner join t_couleur on t_liste.id_couleur = t_couleur.id_couleur inner join t_utilisateur on t_liste.id_utilisateur = t_utilisateur.id_utilisateur order by t_liste.id_liste";
 
@@ -82,11 +87,11 @@ if (isset($_GET['id_liste'])) {
 
                 <div class="modal-footer">
                     <button type="button" id="cancelBtn" class="btn">Annuler</button>
-                    <button type="button" class="btn btn-danger" data-id="<?php echo $membre['id_liste']; ?>" data-item-name="<?php echo $membre['nom_liste'] ?>" id="comfirmBtn"> supprimer définitivement</button>
+                    <button type="button" class="btn btn-danger btn-confirm" id="confirmBtn"> supprimer définitivement</button>
                     <?php
                     if (isset($_GET['btn_confirm']) && isset($_GET['id_liste'])) {
-                        $arrIds = $_GET['id_liste'];
-                        $strRequeteSupprimer = "DELETE FROM t_liste WHERE id_liste IN ($arrIds)";
+                        $id_liste = (int)$_GET['id_liste'];
+                        $strRequeteSupprimer = "DELETE FROM t_liste WHERE id_liste = $id_liste";
                         $pdoConnexion->exec($strRequeteSupprimer);
                     }
                     ?>
