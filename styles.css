@@ -1,5 +1,14 @@
 @charset "UTF-8";
 
+.header {
+    background-color: #f8f8f8;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .titre-principal {
     font-size: 2rem;
     margin-bottom: 20px;
@@ -156,10 +165,39 @@ section.liste-items {
     height: 50px;
 }
 
-.couleur_option {
+.couleurs_options {
     display: flex;
-    flex-direction: column;
-    margin-right: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.couleur_option_layout {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.couleur_option_layout .radio_custom_label {
+    width: 20px;
+    flex-shrink: 0;
+    margin-right: 0;
+}
+
+.radio_custom_label_text {
+    background-color: rgb(255, 255, 255);
+    width: 120px;
+    height: 20px;
+    border: 1px solid #000;
+
+
+}
+
+.radio_custom_label_text p {
+    margin: 0;
+    color: black;
+
+
 }
 
 input[type="radio"].radio_custom,
@@ -172,13 +210,29 @@ input[type="radio"]::-webkit-radio-button {
 
 .radio_custom_label {
     display: inline-block;
-    width: 110px;
+    width: 200px;
     height: 20px;
     border: 1px solid #000;
-
+    margin-right: 10px;
     cursor: pointer;
 }
 
-.radio_custom:checked+.radio_custom_label {
-    border: 10px solid #000;
+.radio_custom:checked+.radio_custom_label:before {
+    content: "✅";
+    display: block;
+    width: 15px;
+    height: 15px;
+
+}
+
+@media (min-width: 600px) {
+    .radio_custom_label {
+        width: 20px;
+    }
+
+    .radio_custom_label_text {
+        width: 110px;
+
+    }
+
 }

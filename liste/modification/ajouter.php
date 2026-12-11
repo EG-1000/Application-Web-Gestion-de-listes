@@ -1,6 +1,7 @@
 <?php
 $niveau = '../';
 include($niveau . $niveau . 'inc/config.inc.php');
+include($niveau . $niveau . 'inc/(obsolete) checkcontrast.php');
 $id_liste = null;
 if (isset($_GET['id_liste'])) {
     $id_liste = (int)$_GET['id_liste'];
@@ -36,6 +37,9 @@ switch (isset($_GET['btn_ajouter'])) {
 <body>
 
     <?php
+    $strrequeteUtilisateur = "SELECT * FROM t_utilisateur";
+    $resultatUtilisateur = $pdoConnexion->query($strrequeteUtilisateur);
+    $ligneUtilisateur = $resultatUtilisateur->fetchAll(PDO::FETCH_ASSOC);
     $strRequete = "SELECT t_liste.id_liste, t_liste.nom_liste, t_liste.id_couleur, t_couleur.hexadecimale, t_couleur.nom_couleur_fr, t_utilisateur.id_utilisateur AS id_utilisateur FROM t_liste inner join t_couleur on t_liste.id_couleur = t_couleur.id_couleur inner join t_utilisateur on t_liste.id_utilisateur = t_utilisateur.id_utilisateur order by t_liste.id_liste";
 
 
@@ -63,6 +67,15 @@ switch (isset($_GET['btn_ajouter'])) {
         <?php
         echo '<form action="../../index.php" method="get">' . '<input type="submit" value="annuler" class="bouton_de_retour">' . " annuler</input>" . '</form>';
         ?>
+
+        <h1>GESCO </h1>
+        <p>Bienvenue, <?php echo htmlspecialchars($ligneUtilisateur[0]['prenom']) . ' ' . htmlspecialchars($ligneUtilisateur[0]['nom']);
+                        echo '<button type="button">se déconnecter</button>';
+                        if (isset($_GET['btn_deconnexion'])) {
+                            // Log out logic here
+                            session_destroy();
+                        }
+                        ?></p>
     </header>
     <main class="contenu">
         <form <?php echo 'action="ajouter.php"'; ?> method="get">
@@ -77,12 +90,24 @@ switch (isset($_GET['btn_ajouter'])) {
                 }
             } ?>
             <label for="id_couleur">Couleur :</label>
-            <?php for ($i = 0; $i < 20; $i++) {
-                $couleur = $ligneCouleur[$i];
-            ?>
-                <input type="radio" id="id_couleur_<?php echo $couleur['id_couleur']; ?>" name="id_couleur" value="<?php echo $couleur['id_couleur']; ?>" novalidate>
-                <label for="id_couleur_<?php echo $couleur['id_couleur']; ?>"><?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></label>
-            <?php }
+            <div class="couleurs_options">
+                <?php for ($i = 0; $i < 20; $i++) {
+                    $couleur = $ligneCouleur[$i];
+
+                ?> <div class="couleur_option_layout">
+                        <div class="radio_custom_label_text">
+                            <p><?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></p>
+                        </div>
+                        <input class="radio_custom" type="radio" id="id_couleur_<?php echo $couleur['id_couleur']; ?>" name="id_couleur" value="<?php echo $couleur['id_couleur']; ?>" novalidate>
+                        <label class="radio_custom_label" for="id_couleur_<?php echo $couleur['id_couleur']; ?>" style="background-color: <?php echo '#' . $couleur['hexadecimale']; ?>;"> <?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></label>
+
+
+
+                        </label>
+                    </div>
+                <?php } ?>
+            </div>
+            <?php
             if (!isset($_GET['id_couleur'])) {
                 echo '<p>' . $jsonMessageErreur["couleurs"]["erreurs"]["vide"] . "</p>";
             } else {
@@ -92,6 +117,13 @@ switch (isset($_GET['btn_ajouter'])) {
             <input type="submit" name="btn_ajouter" value="Ajouter">
         </form>
     </main>
+    <footer>
+        <a href="https://www.x.com/nojustsugalaxia" target="_blank">X</a>
+        <a href="https://www.facebook.com/emile.germain.773" target="_blank">Facebook</a>
+        <a href="https://www.github.com/Et-1000" target="_blank">GitHub</a>
+        <p>&copy; <?php echo date("Y"); ?> Application Web Gestion de Listes, Emile Germain
+            Tous droits réservés.</p>
+    </footer>
 </body>
 
 </html>

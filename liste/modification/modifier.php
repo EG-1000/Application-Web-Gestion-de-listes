@@ -1,7 +1,7 @@
 <?php
 $niveau = '../';
 include($niveau . $niveau . 'inc/config.inc.php');
-include($niveau . $niveau . 'inc/checkcontrast.php');
+include($niveau . $niveau . 'inc/(obsolete) checkcontrast.php');
 $strfichiertexte = file_get_contents($niveau . $niveau . 'objJSONMessages.json');
 $jsonMessageErreur = json_decode($strfichiertexte);
 $strcodeOperation = "affichage";
@@ -37,6 +37,9 @@ $style_hexadecimale = '';
 
 <body>
     <?php
+    $strrequeteUtilisateur = "SELECT * FROM t_utilisateur";
+    $resultatUtilisateur = $pdoConnexion->query($strrequeteUtilisateur);
+    $ligneUtilisateur = $resultatUtilisateur->fetchAll(PDO::FETCH_ASSOC);
     if ($id_liste > 0) {
         $strRequete = "SELECT t_liste.id_liste AS id_liste, t_liste.nom_liste, t_liste.id_couleur, t_couleur.hexadecimale, t_couleur.nom_couleur_fr, t_utilisateur.id_utilisateur FROM t_liste inner join t_couleur on t_liste.id_couleur = t_couleur.id_couleur inner join t_utilisateur on t_liste.id_utilisateur = t_utilisateur.id_utilisateur WHERE t_liste.id_liste = :id_liste";
     }
@@ -55,14 +58,12 @@ $style_hexadecimale = '';
     if ($strcodeOperation === "modifier" && isset($_GET["nom_liste"]) && preg_match($regexNomListe, $_GET["nom_liste"]) && isset($_GET["id_couleur"])) {
         $arrListe["nom_liste"] = $_GET["nom_liste"];
         $arrListe["id_couleur"] = $_GET["id_couleur"];
-        $arrListe["hexadecimale"] = $_GET["hexadecimale"] ?? '';
         $arrListe["id_liste"] = $_GET["id_liste"];
 
-        $strRequete = "UPDATE t_liste SET " . "nom_liste = :nom_liste, " . "id_couleur = :id_couleur, " . "hexadecimale = :hexadecimale " . "WHERE id_liste = :id_liste";
+        $strRequete = "UPDATE t_liste SET " . "nom_liste = :nom_liste, " . "id_couleur = :id_couleur " . "WHERE id_liste = :id_liste";
         $pdosResultat = $pdoConnexion->prepare($strRequete);
         $pdosResultat->bindParam(':nom_liste', $arrListe["nom_liste"]);
         $pdosResultat->bindValue(':id_couleur', (int)$arrListe["id_couleur"]);
-        $pdosResultat->bindValue(':hexadecimale', $arrListe["hexadecimale"]);
         $pdosResultat->bindValue(':id_liste', (int)$arrListe["id_liste"]);
         $pdosResultat->execute();
         $pdoErreur = $pdoConnexion->errorCode();
@@ -73,14 +74,17 @@ $style_hexadecimale = '';
     <?php
     }
     ?>
-    <header>
-        <?php
-        echo '<form action="../../index.php" method="get">' . '<input type="submit" value="annuler" class="bouton_de_retour">' . " </input>" . '</form>';
-        ?>
+    <header class="header">
+        <h1>GESCO </h1>
+        <p>Bienvenue, <?php echo htmlspecialchars($ligneUtilisateur[0]['prenom']) . ' ' . htmlspecialchars($ligneUtilisateur[0]['nom']);
+                        echo '<button type="button">se déconnecter</button>';
+                        if (isset($_GET['btn_deconnexion'])) {
+                            // Log out logic here
+                            session_destroy();
+                        }
+                        ?></p>
     </header>
-    <?php
 
-    ?>
     <main class="contenu">
 
         <h2><?php if (isset($ligne[0]["nom_liste"]) && $ligne[0]["nom_liste"]) {
@@ -99,25 +103,36 @@ $style_hexadecimale = '';
                 ?>
 
                 <label for="id_couleur">Couleur :</label>
-                <?php for ($i = 0; $i < 20; $i++) {
-                    echo "<div class='couleur_option'>";
-                    $couleur = $ligneCouleur[$i];
-                ?>
-                    <input class="radio_custom" type="radio" id="id_couleur_<?php echo $couleur['id_couleur']; ?>" name="id_couleur" value="<?php echo $couleur['id_couleur']; ?>" <?php if (isset($ligne[0]['id_couleur']) && $ligne[0]['id_couleur'] == $couleur['id_couleur']) echo 'checked'; ?>>
-                    <label class="radio_custom_label" for="id_couleur_<?php echo $couleur['id_couleur']; ?>" style="background-color: <?php echo '#' . $couleur['hexadecimale']; ?>; "><?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></label>
+                <div class="couleurs_options">
+                    <?php for ($i = 0; $i < 20; $i++) {
+                        echo "<div class='couleur_option_layout'>";
+                        $couleur = $ligneCouleur[$i];
+                    ?>
+                        <div class="radio_custom_label_text">
+                            <p><?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></p>
+                        </div>
+                        <input class="radio_custom" type="radio" id="id_couleur_<?php echo $couleur['id_couleur']; ?>" name="id_couleur" value="<?php echo $couleur['id_couleur']; ?>" <?php if (isset($ligne[0]['id_couleur']) && $ligne[0]['id_couleur'] == $couleur['id_couleur']) echo 'checked'; ?>>
+                        <label class="radio_custom_label" for="id_couleur_<?php echo $couleur['id_couleur']; ?>" style="background-color: <?php echo '#' . $couleur['hexadecimale']; ?>;"> <?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></label>
 
-                    </div>
-                <?php
-                }
-                if (!isset($ligne[0]['id_couleur'])) {
-                    echo '<p>' . htmlspecialchars($jsonMessageErreur["couleurs"]["erreurs"]["vide"]) . "</p>";
-                }
-                ?>
+                </div>
+            <?php } ?>
+            </div>
+            <?php
+            if (!isset($ligne[0]['id_couleur'])) {
+                echo '<p>' . htmlspecialchars($jsonMessageErreur["couleurs"]["erreurs"]["vide"]) . "</p>";
+            }
+            ?>
 
-
-                <input type="submit" name="btn_modifier_participant" value="Modifier">
+            <input class="bouton_modifier" type="submit" name="btn_modifier_participant" value="Modifier">
             </form>
     </main>
+    <footer>
+        <a href="https://www.x.com/nojustsugalaxia" target="_blank">X</a>
+        <a href="https://www.facebook.com/emile.germain.773" target="_blank">Facebook</a>
+        <a href="https://www.github.com/Et-1000" target="_blank">GitHub</a>
+        <p>&copy; <?php echo date("Y"); ?> Application Web Gestion de Listes, Emile Germain
+            Tous droits réservés.</p>
+    </footer>
 </body>
 
 

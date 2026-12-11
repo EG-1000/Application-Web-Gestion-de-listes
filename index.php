@@ -25,12 +25,12 @@ if (isset($_GET['id_liste'])) {
 
 
 <body>
-    <header>
-        <h1>GESCO </h1>
-    </header>
+
     <?php
 
-
+    $strrequeteUtilisateur = "SELECT * FROM t_utilisateur";
+    $resultatUtilisateur = $pdoConnexion->query($strrequeteUtilisateur);
+    $ligneUtilisateur = $resultatUtilisateur->fetchAll(PDO::FETCH_ASSOC);
     $strRequete = "SELECT t_liste.id_liste, t_liste.nom_liste, t_liste.id_couleur, t_couleur.hexadecimale, t_couleur.nom_couleur_fr, t_utilisateur.id_utilisateur FROM t_liste inner join t_couleur on t_liste.id_couleur = t_couleur.id_couleur inner join t_utilisateur on t_liste.id_utilisateur = t_utilisateur.id_utilisateur order by t_liste.id_liste";
 
     $strRequeteCount = "SELECT id_liste, COUNT(*) as nb_items FROM t_item GROUP BY id_liste";
@@ -46,6 +46,16 @@ if (isset($_GET['id_liste'])) {
 
 
     ?>
+    <header class="header">
+        <h1>GESCO </h1>
+        <p>Bienvenue, <?php echo htmlspecialchars($ligneUtilisateur[0]['prenom']) . ' ' . htmlspecialchars($ligneUtilisateur[0]['nom']);
+                        echo '<button type="button">se déconnecter</button>';
+                        if (isset($_GET['btn_deconnexion'])) {
+                            // Log out logic here
+                            session_destroy();
+                        }
+                        ?></p>
+    </header>
     <main class="contenu">
         <div class=section-titre>
             <h1 class="titre-principal">Tous les Listes </h1>
@@ -100,6 +110,13 @@ if (isset($_GET['id_liste'])) {
             </div>
         </dialog>
     </main>
+    <footer>
+        <a href="https://www.x.com/nojustsugalaxia" target="_blank">X</a>
+        <a href="https://www.facebook.com/emile.germain.773" target="_blank">Facebook</a>
+        <a href="https://www.github.com/Et-1000" target="_blank">GitHub</a>
+        <p>&copy; <?php echo date("Y") . '-' . date("d"); ?> Application Web Gestion de Listes, Emile Germain
+            Tous droits réservés.</p>
+    </footer>
 </body>
 
 </html>
