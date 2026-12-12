@@ -22,6 +22,20 @@ switch (isset($_GET['btn_ajouter'])) {
         $strcodeOperation = "affichage";
         break;
 }
+$arrmois = array(
+    1 => "janvier",
+    2 => "février",
+    3 => "mars",
+    4 => "avril",
+    5 => "mai",
+    6 => "juin",
+    7 => "juillet",
+    8 => "août",
+    9 => "septembre",
+    10 => "octobre",
+    11 => "novembre",
+    12 => "décembre"
+);
 ?>
 <!doctype html>
 <html lang="fr-CA">
@@ -63,14 +77,14 @@ switch (isset($_GET['btn_ajouter'])) {
         exit;
     }
     ?>
-    <header>
+    <header class="header">
         <?php
-        echo '<form action="../../index.php" method="get">' . '<input type="submit" value="annuler" class="bouton_de_retour">' . " annuler</input>" . '</form>';
+        echo '<form action="../../index.php" method="get">' . '<input class="custom-button" type="submit" value="annuler" class="bouton_de_retour">' . " </input>" . '</form>';
         ?>
 
         <h1>GESCO </h1>
         <p>Bienvenue, <?php echo htmlspecialchars($ligneUtilisateur[0]['prenom']) . ' ' . htmlspecialchars($ligneUtilisateur[0]['nom']);
-                        echo '<button type="button">se déconnecter</button>';
+                        echo '<button class="custom-button" type="button">se déconnecter</button>';
                         if (isset($_GET['btn_deconnexion'])) {
                             // Log out logic here
                             session_destroy();
@@ -78,6 +92,7 @@ switch (isset($_GET['btn_ajouter'])) {
                         ?></p>
     </header>
     <main class="contenu">
+        <h2>Ajouter une nouvelle liste</h2>
         <form <?php echo 'action="ajouter.php"'; ?> method="get">
             <input type="hidden" name="id_liste" value="<?php echo $id_liste; ?>">
             <label for="nom_liste">Nom de la liste :</label>
@@ -95,9 +110,7 @@ switch (isset($_GET['btn_ajouter'])) {
                     $couleur = $ligneCouleur[$i];
 
                 ?> <div class="couleur_option_layout">
-                        <div class="radio_custom_label_text">
-                            <p><?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></p>
-                        </div>
+
                         <input class="radio_custom" type="radio" id="id_couleur_<?php echo $couleur['id_couleur']; ?>" name="id_couleur" value="<?php echo $couleur['id_couleur']; ?>" novalidate>
                         <label class="radio_custom_label" for="id_couleur_<?php echo $couleur['id_couleur']; ?>" style="background-color: <?php echo '#' . $couleur['hexadecimale']; ?>;"> <?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></label>
 
@@ -114,14 +127,22 @@ switch (isset($_GET['btn_ajouter'])) {
                 echo '<p style="color: green;"> Couleur sélectionnée, merci </p>';
             }
             ?>
-            <input type="submit" name="btn_ajouter" value="Ajouter">
+            <input class="custom-button" type="submit" name="btn_ajouter" value="Ajouter">
         </form>
     </main>
     <footer>
-        <a href="https://www.x.com/nojustsugalaxia" target="_blank">X</a>
-        <a href="https://www.facebook.com/emile.germain.773" target="_blank">Facebook</a>
-        <a href="https://www.github.com/Et-1000" target="_blank">GitHub</a>
-        <p>&copy; <?php echo date("Y"); ?> Application Web Gestion de Listes, Emile Germain
+        <div class="footer-content-upper">
+            <h2 class="footer-title "> GESCO - une Application Web de Gestion de Listes</h2>
+            <div class="footer-sociaux-layout">
+                <h3 class="footer-subtitle">Suivez-nous sur les réseaux sociaux</h3>
+                <ul class="footer-sociaux">
+                    <li class="footer-sociaux-item"><a class="footer-sociaux-link" href="https://www.x.com/nojustsugalaxia" target="_blank"> <img class="icon-normal" src="../../images/twitter-svgrepo-com-normal.svg" alt="X"> <img class="icon-hover" src="../../images/twitter-svgrepo-com-hover.svg" alt="X"> X</a></li>
+                    <li class="footer-sociaux-item"><a class="footer-sociaux-link" href="https://www.facebook.com/emile.germain.773" target="_blank"> <img class="icon-normal" src="../../images/facebook-svgrepo-com-normal.svg" alt="Facebook"> <img class="icon-hover" src="../../images/facebook-svgrepo-com-hover.svg" alt="Facebook"> Facebook</a></li>
+                    <li class="footer-sociaux-item"><a class="footer-sociaux-link" href="https://www.github.com/Et-1000" target="_blank"><img class="icon-normal" src="../../images/github-svgrepo-com-normal.svg" alt="GitHub"> <img class="icon-hover" src="../../images/github-svgrepo-com-hover.svg" alt="GitHub"> GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+        <p style="text-align: center;">&copy; <?php echo  $arrmois[(int)date("m")] . '' . date("Y"); ?> Application Web Gestion de Listes, Emile Germain
             Tous droits réservés.</p>
     </footer>
 </body>

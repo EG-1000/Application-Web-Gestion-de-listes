@@ -16,8 +16,8 @@ if ($blnLocal) {
     $strPassword = 'gestion=rpni'; //ajuster au bon mot de passe.
     error_reporting(E_ALL);
 } else {
-    $strHost = 'timunix3.cegep-ste-foy.qc.ca';
-    $strBD = ' 26_rpni1_P2_emile';
+    $strHost = 'timunix3.csfoy.ca';
+    $strBD = '26_rpni1_P2_emile';
     $strUser = '26_pwem_emile';
     $strPassword = '2356326*T1m';
     error_reporting(E_ALL & ~E_NOTICE);

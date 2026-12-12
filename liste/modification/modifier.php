@@ -3,6 +3,20 @@ $niveau = '../';
 include($niveau . $niveau . 'inc/config.inc.php');
 include($niveau . $niveau . 'inc/(obsolete) checkcontrast.php');
 $strfichiertexte = file_get_contents($niveau . $niveau . 'objJSONMessages.json');
+$arrmois = array(
+    1 => "janvier",
+    2 => "février",
+    3 => "mars",
+    4 => "avril",
+    5 => "mai",
+    6 => "juin",
+    7 => "juillet",
+    8 => "août",
+    9 => "septembre",
+    10 => "octobre",
+    11 => "novembre",
+    12 => "décembre"
+);
 $jsonMessageErreur = json_decode($strfichiertexte);
 $strcodeOperation = "affichage";
 switch (isset($_GET['btn_modifier_participant'])) {
@@ -75,9 +89,12 @@ $style_hexadecimale = '';
     }
     ?>
     <header class="header">
+        <form action="../../index.php" method="get" style="display: inline;">
+            <input class="custom-button" type="submit" value="annuler">
+        </form>
         <h1>GESCO </h1>
         <p>Bienvenue, <?php echo htmlspecialchars($ligneUtilisateur[0]['prenom']) . ' ' . htmlspecialchars($ligneUtilisateur[0]['nom']);
-                        echo '<button type="button">se déconnecter</button>';
+                        echo '<button class="custom-button" type="button">se déconnecter</button>';
                         if (isset($_GET['btn_deconnexion'])) {
                             // Log out logic here
                             session_destroy();
@@ -87,9 +104,9 @@ $style_hexadecimale = '';
 
     <main class="contenu">
 
-        <h2><?php if (isset($ligne[0]["nom_liste"]) && $ligne[0]["nom_liste"]) {
-                echo $ligne[0]["nom_liste"];
-            } ?></h2>
+        <h2> modifier la liste <?php if (isset($ligne[0]["nom_liste"]) && $ligne[0]["nom_liste"]) {
+                                    echo $ligne[0]["nom_liste"];
+                                } ?></h2>
         <ul>
             <form <?php echo 'action="modifier.php?id_liste=' . $id_liste . '"'; ?> method="get">
                 <input type="hidden" name="id_liste" value="<?php echo $id_liste; ?>">
@@ -108,9 +125,7 @@ $style_hexadecimale = '';
                         echo "<div class='couleur_option_layout'>";
                         $couleur = $ligneCouleur[$i];
                     ?>
-                        <div class="radio_custom_label_text">
-                            <p><?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></p>
-                        </div>
+
                         <input class="radio_custom" type="radio" id="id_couleur_<?php echo $couleur['id_couleur']; ?>" name="id_couleur" value="<?php echo $couleur['id_couleur']; ?>" <?php if (isset($ligne[0]['id_couleur']) && $ligne[0]['id_couleur'] == $couleur['id_couleur']) echo 'checked'; ?>>
                         <label class="radio_custom_label" for="id_couleur_<?php echo $couleur['id_couleur']; ?>" style="background-color: <?php echo '#' . $couleur['hexadecimale']; ?>;"> <?php echo htmlspecialchars($couleur['nom_couleur_fr']); ?></label>
 
@@ -123,14 +138,24 @@ $style_hexadecimale = '';
             }
             ?>
 
-            <input class="bouton_modifier" type="submit" name="btn_modifier_participant" value="Modifier">
+            <input class="custom-button" type="submit" name="btn_modifier_participant" value="Modifier">
             </form>
     </main>
     <footer>
-        <a href="https://www.x.com/nojustsugalaxia" target="_blank">X</a>
-        <a href="https://www.facebook.com/emile.germain.773" target="_blank">Facebook</a>
-        <a href="https://www.github.com/Et-1000" target="_blank">GitHub</a>
-        <p>&copy; <?php echo date("Y"); ?> Application Web Gestion de Listes, Emile Germain
+        <div class="footer-content-upper">
+            <h2 class="footer-title "> GESCO - une Application Web de Gestion de Listes</h2>
+            <div class="footer-sociaux-layout">
+                <h3 class="footer-subtitle">Suivez-nous sur les réseaux sociaux</h3>
+                <ul class="footer-sociaux">
+                    <li class="footer-sociaux-item"><a class="footer-sociaux-link" href="https://www.x.com/nojustsugalaxia" target="_blank"> <img class="icon-normal" src="../../images/twitter-svgrepo-com-normal.svg" alt="X"> <img class="icon-hover" src="../../images/twitter-svgrepo-com-hover.svg" alt="X"> X</a></li>
+                    <li class="footer-sociaux-item"><a class="footer-sociaux-link" href="https://www.facebook.com/emile.germain.773" target="_blank"> <img class="icon-normal" src="../../images/facebook-svgrepo-com-normal.svg" alt="Facebook"> <img class="icon-hover" src="../../images/facebook-svgrepo-com-hover.svg" alt="Facebook"> Facebook</a></li>
+                    <li class="footer-sociaux-item"><a class="footer-sociaux-link" href="https://www.github.com/Et-1000" target="_blank"><img class="icon-normal" src="../../images/github-svgrepo-com-normal.svg" alt="GitHub"> <img class="icon-hover" src="../../images/github-svgrepo-com-hover.svg" alt="GitHub"> GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+        <p style="text-align: center;">&copy; <?php echo $arrmois[(int)date("m")] . '' . date("Y"); ?> Application Web Gestion de Listes, Emile Germain
             Tous droits réservés.</p>
     </footer>
 </body>

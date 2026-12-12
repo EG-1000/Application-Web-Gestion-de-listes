@@ -10,7 +10,20 @@ $id_liste = 0;
 if (isset($_GET['id_liste'])) {
     $id_liste = (int)$_GET['id_liste'];
 }
-
+$arrmois = array(
+    1 => "janvier",
+    2 => "février",
+    3 => "mars",
+    4 => "avril",
+    5 => "mai",
+    6 => "juin",
+    7 => "juillet",
+    8 => "août",
+    9 => "septembre",
+    10 => "octobre",
+    11 => "novembre",
+    12 => "décembre"
+);
 ?>
 <!doctype html>
 <html lang="fr-CA">
@@ -49,7 +62,7 @@ if (isset($_GET['id_liste'])) {
     <header class="header">
         <h1>GESCO </h1>
         <p>Bienvenue, <?php echo htmlspecialchars($ligneUtilisateur[0]['prenom']) . ' ' . htmlspecialchars($ligneUtilisateur[0]['nom']);
-                        echo '<button type="button">se déconnecter</button>';
+                        echo '<button class="custom-button" type="button">se déconnecter</button>';
                         if (isset($_GET['btn_deconnexion'])) {
                             // Log out logic here
                             session_destroy();
@@ -61,11 +74,13 @@ if (isset($_GET['id_liste'])) {
             <h1 class="titre-principal">Tous les Listes </h1>
 
             <form action="liste/modification/ajouter.php" method="get">
-                <input type="submit" name="btn_ajouter" value="Nouveau">
+                <input class="custom-button" type="submit" name="btn_ajouter" value="Ajouter une liste">
             </form>
         </div>
         <section class="liste-items" aria-label="Liste des items">
             <?php foreach ($ligne as $membre) {
+
+
                 echo '<div class="liste-item">';
                 echo '<div class="liste-item_haut">' . htmlspecialchars($membre['nom_liste']) . ' ';
                 echo '<span style="background-color:#' .  $membre['hexadecimale'] . '; border-radius: 50%; border: 1px solid #000; width: 20px; height: 20px; display: inline-block;"></span>';
@@ -111,10 +126,18 @@ if (isset($_GET['id_liste'])) {
         </dialog>
     </main>
     <footer>
-        <a href="https://www.x.com/nojustsugalaxia" target="_blank">X</a>
-        <a href="https://www.facebook.com/emile.germain.773" target="_blank">Facebook</a>
-        <a href="https://www.github.com/Et-1000" target="_blank">GitHub</a>
-        <p>&copy; <?php echo date("Y") . '-' . date("d"); ?> Application Web Gestion de Listes, Emile Germain
+        <div class="footer-content-upper">
+            <h2 class="footer-title "> GESCO - une Application Web de Gestion de Listes</h2>
+            <div class="footer-sociaux-layout">
+                <h3 class="footer-subtitle">Suivez-nous sur les réseaux sociaux</h3>
+                <ul class="footer-sociaux">
+                    <li class="footer-sociaux-item"><a class="footer-sociaux-link" href="https://www.x.com/nojustsugalaxia" target="_blank"> <img class="icon-normal" src="images/twitter-svgrepo-com-normal.svg" alt="X"> <img class="icon-hover" src="images/twitter-svgrepo-com-hover.svg" alt="X"> X</a></li>
+                    <li class="footer-sociaux-item"><a class="footer-sociaux-link" href="https://www.facebook.com/emile.germain.773" target="_blank"> <img class="icon-normal" src="images/facebook-svgrepo-com-normal.svg" alt="Facebook"> <img class="icon-hover" src="images/facebook-svgrepo-com-hover.svg" alt="Facebook"> Facebook</a></li>
+                    <li class="footer-sociaux-item"><a class="footer-sociaux-link" href="https://www.github.com/Et-1000" target="_blank"> <img class="icon-normal" src="images/github-svgrepo-com-normal.svg" alt="GitHub"> <img class="icon-hover" src="images/github-svgrepo-com-hover.svg" alt="GitHub"> GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+        <p style="text-align: center;">&copy; <?php echo $arrmois[(int)date("m")] . ' ' . date("Y"); ?> Application Web Gestion de Listes, Emile Germain
             Tous droits réservés.</p>
     </footer>
 </body>
